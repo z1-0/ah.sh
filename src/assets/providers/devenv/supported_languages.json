@@ -1,11 +1,14 @@
 [
+  "ada",
   "ansible",
+  "asm",
   "c",
   "clojure",
   "coffeescript",
   "cplusplus",
   "crystal",
   "cue",
+  "d",
   "dart",
   "deno",
   "dotnet",
@@ -44,6 +47,7 @@
   "racket",
   "raku",
   "robotframework",
+  "rocq",
   "ruby",
   "rust",
   "scala",
@@ -58,5 +62,7 @@
   "unison",
   "v",
   "vala",
+  "verilog",
+  "vhdl",
   "zig"
 ]
