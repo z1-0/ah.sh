@@ -21,13 +21,21 @@ jobs:
           mkdir -p src/assets/providers/devenv src/assets/providers/dev-templates
 
           # Fetch devenv languages
-          curl -s "https://api.github.com/repos/cachix/devenv/contents/src/modules/languages" | \
-          jq -r '[.[] | select((.type == "file" and (.name | endswith(".nix"))) or .type == "dir") | .name | sub("\\.nix$"; "")] | unique | sort' \
+          DEVENV_RESPONSE=$(curl -sS -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cachix/devenv/contents/src/modules/languages")
+          if ! jq -e 'type == "array"' > /dev/null 2>&1 <<<"$DEVENV_RESPONSE"; then
+            echo "::error::GitHub API returned non-array response for devenv languages: $DEVENV_RESPONSE"
+            exit 1
+          fi
+          jq -r '[.[] | select((.type == "file" and (.name | endswith(".nix"))) or .type == "dir") | .name | sub("\\.nix$"; "")] | unique | sort' <<<"$DEVENV_RESPONSE" \
           > src/assets/providers/devenv/supported_languages.json
 
           # Fetch dev-templates languages
-          curl -s "https://api.github.com/repos/the-nix-way/dev-templates/contents" | \
-          jq -r '[.[] | select(.type == "dir" and .name != ".github" and .name != ".git") | .name] | sort' \
+          DEV_TEMPLATES_RESPONSE=$(curl -sS -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/the-nix-way/dev-templates/contents")
+          if ! jq -e 'type == "array"' > /dev/null 2>&1 <<<"$DEV_TEMPLATES_RESPONSE"; then
+            echo "::error::GitHub API returned non-array response for dev-templates languages: $DEV_TEMPLATES_RESPONSE"
+            exit 1
+          fi
+          jq -r '[.[] | select(.type == "dir" and .name != ".github" and .name != ".git") | .name] | sort' <<<"$DEV_TEMPLATES_RESPONSE" \
           > src/assets/providers/dev-templates/supported_languages.json
 
           # Update language counts in README.md dynamically
