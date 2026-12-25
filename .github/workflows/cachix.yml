@@ -1,9 +1,9 @@
 name: Cachix
 
 on:
-  push:
-    branches:
-      - main
+  schedule:
+    # Daily 02:23 UTC (10:23 CST / 18:23 PST): off-peak for macOS runners, off the top of the hour.
+    - cron: "23 2 * * *"
   workflow_dispatch:
 
 concurrency:
