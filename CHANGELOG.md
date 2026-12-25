@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1](https://github.com/z1-0/ah.sh/compare/v0.2.0...v0.2.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** authenticate GitHub API calls and validate responses ([#69](https://github.com/z1-0/ah.sh/issues/69)) ([4d0e781](https://github.com/z1-0/ah.sh/commit/4d0e7812e65dd405fe84efdee8ba0b8d4a9645bd))
+
 ## [0.2.0](https://github.com/z1-0/ah.sh/compare/v0.1.2...v0.2.0) (2026-08-20)
 
 
