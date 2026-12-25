@@ -1,0 +1,14 @@
+name: Runner Requeue
+on:
+  workflow_run:
+    workflows: ["*"]
+    types: [completed]
+
+jobs:
+  requeue:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      checks: read
+    steps:
+      - uses: z1-0/runner-requeue-action@v1
