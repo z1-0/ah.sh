@@ -1,7 +1,7 @@
 name: Runner Requeue
 on:
   workflow_run:
-    workflows: ["*"]
+    workflows: ["Cachix"]
     types: [completed]
 
 jobs:
